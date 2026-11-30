@@ -28,6 +28,8 @@ docs/spec.md                 保存・公開境界と設計判断
 
 ## ローカルセットアップ
 
+Worker のエントリーとローカル D1 の永続化は adapter-cloudflare 8 系の設定を使います。
+
 Node.js 22.12以上（推奨24 LTS）とpnpmが必要です。Cloudflare認証なしでローカルD1を利用できます。
 
 ```sh

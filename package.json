@@ -10,6 +10,7 @@
     "format": "biome check --write .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "test:e2e:worker": "pnpm build && HIKAIDO_E2E_WORKER=1 playwright test tests/e2e/og.spec.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",
     "db:migrate:remote": "wrangler d1 migrations apply DB --remote",
@@ -20,16 +21,15 @@
   },
   "dependencies": {
     "@lucide/svelte": "^1.86.0",
-    "@resvg/resvg-wasm": "^2.6.2",
     "@sentry/sveltekit": "^11.23.0",
     "@sveltejs/adapter-cloudflare": "^8.0.4",
     "@sveltejs/kit": "latest",
+    "@takumi-rs/helpers": "2.22.1",
+    "@takumi-rs/wasm": "2.22.1",
     "drizzle-orm": "latest",
     "mode-watcher": "^1.1.0",
-    "satori": "0.12.2",
     "svelte": "latest",
-    "valibot": "latest",
-    "yoga-wasm-web": "0.3.3"
+    "valibot": "latest"
   },
   "devDependencies": {
     "@biomejs/biome": "latest",
@@ -40,6 +40,7 @@
     "@types/node": "latest",
     "@types/react": "^19.3.3",
     "drizzle-kit": "latest",
+    "satori": "0.33.5",
     "subset-font": "^2.9.0",
     "svelte-check": "latest",
     "tsx": "latest",

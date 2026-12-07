@@ -7,3 +7,5 @@ verifyDepsBeforeRun: false
 
 overrides:
   fflate@0.7.3: 0.7.5
+  ws@>=8.0.0 <8.23.0: 8.23.0
+  "@esbuild-kit/core-utils>esbuild": 0.25.12

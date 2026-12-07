@@ -92,6 +92,7 @@ pnpm format
 pnpm test                  # Vitest・一時的な独立D1を含む（ローカルポートが必要）
 pnpm exec playwright install chromium
 pnpm db:migrate:local
+pnpm test:e2e:worker       # ビルド済みWorkerで共有画像の生成・削除を検証
 pnpm test:e2e              # 一時D1を毎回用意。 .dev.varsは上記ローカルテスト設定
 pnpm build
 ```
@@ -169,7 +170,7 @@ pnpm exec wrangler deploy
 
 結果画面で「結果を共有」を押すと、結果閲覧の秘密を検証した後、独立した公開用IDを発行します。共有ページに回答者名・タイプ・各問題の回答・正解を含めません。回答やクイズの削除で共有IDもCASCADE削除し、非表示時も404になります。OG画像は存在確認後に内部キャッシュを参照し、クライアントにはno-storeを返します。SNS側で取得済みの画像キャッシュは本サービスから消去できません。
 
-Satori 0.12.2のWASM版・Yoga・resvgのWASMを使用し、ViteではNodeでWASMモジュールを読み込み、ビルド後はWranglerが事前コンパイルしたWASMを使います。日本語キャラクター名の漢字欠けを防ぐため、Zen Maru Gothic Bold全文字フォントは静的アセットから読み込みます。OFLライセンスを同梱しています。画像生成のライブラリ・フォントはクライアントJSに含めません。
+動的な共有画像はTakumiのWASMで描画し、ViteではNodeでWASMモジュールを読み込み、ビルド後はWranglerが事前コンパイルしたWASMを使います。日本語キャラクター名の漢字欠けを防ぐため、Zen Maru Gothic Bold全文字フォントは静的アセットから読み込みます。OFLライセンスを同梱しています。画像生成のライブラリ・フォントはクライアントJSに含めません。
 
 ```sh
 pnpm brand:generate -- --previews # 共通画像・favicon・埋め込みフォント・確認画像を再生成

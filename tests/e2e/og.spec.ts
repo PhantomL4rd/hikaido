@@ -51,7 +51,7 @@ test("クイズ別OGPは1200×630のPNGを生成し削除後は配信しない",
   const entryResponse = await request.post(`${root}/api/publish-entry`, {
     data: { managementToken: token },
   });
-  expect(entryResponse.ok()).toBe(true);
+  await expect(entryResponse).toBeOK();
   const entry = await entryResponse.json();
   const published = await request.post(`${root}/api/quizzes`, {
     data: {
@@ -74,8 +74,12 @@ test("クイズ別OGPは1200×630のPNGを生成し削除後は配信しない",
   const bytes = await image.body();
   expect(bytes.readUInt32BE(16)).toBe(1200);
   expect(bytes.readUInt32BE(20)).toBe(630);
-  await request.delete(`${root}/api/quizzes/${id}`, {
-    headers: { authorization: `Bearer ${token}` },
+  const deletion = await request.delete(`${root}/api/quizzes/${id}`, {
+    headers: {
+      authorization: `Bearer ${token}`,
+      origin: new URL(published.url()).origin,
+    },
   });
+  expect(deletion.status()).toBe(200);
   expect((await request.get(`${root}/og/quiz/${id}`)).status()).toBe(404);
 });

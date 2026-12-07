@@ -7,6 +7,9 @@ import { defineConfig } from "vitest/config";
 export default defineConfig(({ command, mode }) => {
   const sentry = loadEnv(mode, process.cwd(), "SENTRY_");
   return {
+    environments: {
+      ssr: { optimizeDeps: { exclude: ["@sveltejs/kit"] } },
+    },
     plugins: [
       sentrySvelteKit({
         adapter: "cloudflare",

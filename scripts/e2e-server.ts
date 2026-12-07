@@ -30,7 +30,23 @@ if (migrate.status !== 0) {
   rmSync(dir, { recursive: true, force: true });
   process.exit(1);
 }
-const child = spawn("pnpm", ["dev", "--port", "5174"], {
+const server =
+  process.env.HIKAIDO_E2E_WORKER === "1"
+    ? [
+        "exec",
+        "wrangler",
+        "dev",
+        "--local",
+        "--no-infer-origin-from-routes",
+        "--ip",
+        "127.0.0.1",
+        "--port",
+        "5174",
+        "--persist-to",
+        dir,
+      ]
+    : ["dev", "--port", "5174"];
+const child = spawn("pnpm", server, {
   stdio: "inherit",
   env: {
     ...process.env,

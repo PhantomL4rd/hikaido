@@ -1,10 +1,8 @@
-import { initWasm, Resvg } from "@resvg/resvg-wasm";
-import resvgWasm from "@resvg/resvg-wasm/index_bg.wasm?module";
 import type { RequestEvent } from "@sveltejs/kit";
+import { fromJsx } from "@takumi-rs/helpers/jsx";
+import { type Font, initSync, Renderer } from "@takumi-rs/wasm";
+import wasm from "@takumi-rs/wasm/takumi_wasm_bg.wasm?module";
 import type { ReactNode } from "react";
-import satori, { type Font, init } from "satori/wasm";
-import initYoga from "yoga-wasm-web";
-import layoutWasm from "yoga-wasm-web/dist/yoga.wasm?module";
 import { base } from "#lib/paths";
 import { FONT_700_BASE64, FONT_900_BASE64 } from "./assets.generated.js";
 import { OG_HEIGHT, OG_WIDTH } from "./templates";
@@ -12,7 +10,8 @@ import { OG_HEIGHT, OG_WIDTH } from "./templates";
 const boldFont = Uint8Array.from(atob(FONT_700_BASE64), (c) =>
   c.charCodeAt(0),
 ).buffer;
-let ready: Promise<unknown> | undefined;
+initSync({ module: wasm });
+const renderer = new Renderer();
 let fullFont: ArrayBuffer | undefined;
 const blackFont = Uint8Array.from(atob(FONT_900_BASE64), (c) =>
   c.charCodeAt(0),
@@ -38,31 +37,20 @@ async function fonts(e: RequestEvent): Promise<Font[]> {
   ];
 }
 export async function renderPng(element: ReactNode, e: RequestEvent) {
-  ready ??= Promise.all([initYoga(layoutWasm).then(init), initWasm(resvgWasm)]);
-  await ready;
-  const svg = await satori(element, {
+  const { node, css } = await fromJsx(element, { defaultStyles: false });
+  const png = await renderer.render(node, {
     width: OG_WIDTH,
     height: OG_HEIGHT,
+    format: "png",
     fonts: await fonts(e),
+    css,
   });
-  const renderer = new Resvg(svg, {
-    fitTo: { mode: "width", value: OG_WIDTH },
-  });
-  try {
-    const image = renderer.render();
-    try {
-      return new Uint8Array(image.asPng()).buffer;
-    } finally {
-      image.free();
-    }
-  } finally {
-    renderer.free();
-  }
+  return png.buffer;
 }
 export async function ogResponse(e: RequestEvent, element: ReactNode) {
   const cache = (globalThis.caches as CacheStorage & { default?: Cache })
     .default;
-  const key = new Request(`${e.url.origin}${e.url.pathname}?version=brand-4`);
+  const key = new Request(`${e.url.origin}${e.url.pathname}?version=brand-5`);
   const cached = await cache?.match(key);
   const internal =
     cached ||

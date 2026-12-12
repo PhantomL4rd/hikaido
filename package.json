@@ -22,7 +22,7 @@
   },
   "dependencies": {
     "@lucide/svelte": "^1.86.0",
-    "@sentry/sveltekit": "^11.23.0",
+    "@sentry/sveltekit": "^11.25.0",
     "@sveltejs/adapter-cloudflare": "^8.0.4",
     "@sveltejs/kit": "latest",
     "@takumi-rs/helpers": "2.22.1",

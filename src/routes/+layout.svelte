@@ -105,6 +105,13 @@ onMount(() => {
       ><Icon name="House" strokeWidth={2} />ホーム</a
     >
     <a
+      href="https://pl4rd.com/terms"
+      target="_blank"
+      rel="noopener noreferrer"
+      onclick={() => drawer.close()}
+      ><Icon name="BookOpen" strokeWidth={2} />利用規約</a
+    >
+    <a
       href="https://pl4rd.com/privacy"
       target="_blank"
       rel="noopener noreferrer"

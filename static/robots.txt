@@ -1,0 +1,12 @@
+User-agent: *
+Content-Signal: ai-train=no,ai-input=no
+Allow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: meta-webindexer
+Disallow: /
+
+User-agent: meta-externalfetcher
+Disallow: /

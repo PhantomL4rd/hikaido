@@ -1,14 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hikaido",
-  "main": ".cloudflare/output/v1/workers/default/bundle/index.js",
+  "main": ".svelte-kit/wrangler/v1/workers/default/bundle/index.js",
   "compatibility_date": "2026-11-11",
   "compatibility_flags": [
     "nodejs_compat"
   ],
   "assets": {
     "binding": "ASSETS",
-    "directory": ".cloudflare/output/v1/workers/default/assets"
+    "directory": ".svelte-kit/wrangler/v1/workers/default/assets"
   },
   "d1_databases": [
     {

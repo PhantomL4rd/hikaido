@@ -28,7 +28,7 @@ docs/spec.md                 保存・公開境界と設計判断
 
 ## ローカルセットアップ
 
-Vite は `cloudflare.config.ts` を通じて `wrangler.jsonc` の D1 設定と公開変数を読み込みます。`pnpm dev` では `.dev.vars` の同名変数を優先します。本番ビルドは `wrangler.jsonc` の値を使います。`pnpm build` 後に `pnpm exec wrangler deploy --dry-run` で Worker と静的ファイルを確認できます。
+Vite は `cloudflare.config.ts` を通じて `wrangler.jsonc` の D1 設定と公開変数を読み込みます。`pnpm dev` では `.dev.vars` の同名変数を優先します。本番ビルドは `wrangler.jsonc` の値を使います。`pnpm build` は Workers Builds の配信コマンド `npx wrangler deploy` に合わせ、Worker 名、D1、公開変数を照合してから `.svelte-kit/wrangler/` にバンドルとアセットを配置します。ビルド後に `pnpm exec wrangler deploy --dry-run` で Worker と静的ファイルを確認できます。
 
 Node.js 22.12以上（推奨24 LTS）とpnpm 12.16.1が必要です。Workers Buildsでも `package.json` の `packageManager` で同じ版を使用します。Cloudflare認証なしでローカルD1を利用できます。
 

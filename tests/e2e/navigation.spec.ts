@@ -40,6 +40,8 @@ for (const width of [390, 1280]) {
     }
     for (const scheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme: scheme });
+      await expect(drawer).toHaveCSS("background-color", /\/ 0\.9\)$/);
+      await expect(drawer).toHaveCSS("opacity", "1");
       await link.hover();
       await expect(link).toHaveCSS(
         "background-color",

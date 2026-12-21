@@ -42,9 +42,10 @@ export default defineConfig(({ command, mode }) => {
       },
       sveltekit({
         adapter: adapter({
-          platformProxy: process.env.HIKAIDO_DB_DIR
-            ? { persist: { path: process.env.HIKAIDO_DB_DIR } }
-            : undefined,
+          persistState: {
+            path: process.env.HIKAIDO_DB_DIR ?? ".wrangler/state",
+          },
+          remoteBindings: false,
         }),
         paths: { base: "" },
       }),

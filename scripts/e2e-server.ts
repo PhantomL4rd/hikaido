@@ -50,7 +50,7 @@ const child = spawn("pnpm", server, {
   stdio: "inherit",
   env: {
     ...process.env,
-    HIKAIDO_DB_DIR: join(dir, "v3"),
+    HIKAIDO_DB_DIR: dir,
     WRANGLER_SEND_METRICS: "false",
     WRANGLER_WRITE_LOGS: "false",
   },

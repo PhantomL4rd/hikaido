@@ -1,7 +1,14 @@
 import { expect, test } from "@playwright/test";
 
+const externalLinks = [
+  ["ホーム", "https://pl4rd.com/"],
+  ["利用規約", "https://pl4rd.com/terms"],
+  ["プライバシーポリシー", "https://pl4rd.com/privacy"],
+  ["お問い合わせ", "https://contact.pl4rd.com/?service=hikaido"],
+] as const;
+
 for (const width of [390, 1280]) {
-  test(`${width}px幅で共通サイドバーの寸法と文字サイズに揃う`, async ({
+  test(`${width}px幅で共通サイドバーの寸法に揃い、外部リンクが別タブで開く`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 800 });
@@ -23,10 +30,14 @@ for (const width of [390, 1280]) {
     await expect(
       drawer.getByRole("button", { name: "メニューを閉じる" }),
     ).toHaveCSS("height", "36px");
-    await expect(drawer.locator('a[target="_blank"]')).toHaveCount(3);
-    await expect(
-      drawer.locator('a[href="https://contact.pl4rd.com/?service=hikaido"]'),
-    ).toHaveAttribute("target", "_blank");
+    await expect(drawer.locator('a[target="_blank"]')).toHaveCount(
+      externalLinks.length,
+    );
+    for (const [name, href] of externalLinks) {
+      const external = drawer.locator(`a[href="${href}"]`);
+      await expect(external).toHaveAccessibleName(name);
+      await expect(external).toHaveAttribute("target", "_blank");
+    }
     for (const scheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await link.hover();

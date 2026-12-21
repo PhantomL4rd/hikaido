@@ -8,7 +8,7 @@ URL: https://hikaido.pl4rd.com · GitHub: [PhantomL4rd/hikaido](https://github.c
 
 Svelte 5 Runes / SvelteKit 3 / TypeScript strict / Cloudflare Workers / D1 / Drizzle ORM / Valibot / Biome / Vitest / Playwright / pnpm / Wrangler。UIライブラリ不使用。配色はCatppuccin Latte/Macchiato。ヘッダー・右側メニューはcolorant-picker・4seasonsに合わせています。ヘッダーはLucide Heartと「ひかいど」を表示します。提供ブランド素材はfaviconとOGPに使用します。
 
-SvelteKit 3の設定は `vite.config.ts`、Bindingsは現行の `cloudflare:workers` から取得します。TypeScriptはSvelteKitのpeer dependencyに合わせ6.0.3に固定。Biome 2.6の `html.experimentalFullSupportEnabled` と `html.formatter.enabled` を有効化してSvelte全体を扱い、Svelte固有の検証はsvelte-checkでも行います。
+SvelteKit 3の設定は `vite.config.ts`、Bindingsは現行の `cloudflare:workers` から取得します。TypeScript 7 で Svelte ファイルを型検査するため、tsconfig.json で @sveltejs/ts-content-mapper を読み込みます。Biome 2.6の `html.experimentalFullSupportEnabled` と `html.formatter.enabled` を有効化してSvelte全体を扱い、Svelte固有の検証はsvelte-checkでも行います。
 
 ## ディレクトリ
 
@@ -186,5 +186,3 @@ pnpm dev:worker                  # http://127.0.0.1:8788/ で実Worker確認
 着想元：[リカイド](https://rikaido.me/)（体験の構造を参考にしています）。
 
 一般のお問い合わせは `https://contact.pl4rd.com/?service=hikaido` の共通窓口へ誘導します。`/contact` は同じURLへ303で誘導します。ひかいどのSlack設定は通報・旧APIの通知に引き続き使用します。共通窓口は隣の `../contact`（Hono）で独立して管理します。
-
-TypeScript 7 で Svelte ファイルを型検査するため、tsconfig.json で @sveltejs/ts-content-mapper を読み込みます。

@@ -37,6 +37,7 @@
     "@cloudflare/workers-types": "latest",
     "@playwright/test": "latest",
     "@resvg/resvg-js": "^2.6.2",
+    "@sveltejs/ts-content-mapper": "0.2.1",
     "@sveltejs/vite-plugin-svelte": "latest",
     "@types/node": "latest",
     "@types/react": "^19.3.4",
@@ -45,7 +46,7 @@
     "subset-font": "^2.10.0",
     "svelte-check": "latest",
     "tsx": "latest",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "vite": "latest",
     "vitest": "latest",
     "wrangler": "latest"

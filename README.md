@@ -186,3 +186,5 @@ pnpm dev:worker                  # http://127.0.0.1:8788/ で実Worker確認
 着想元：[リカイド](https://rikaido.me/)（体験の構造を参考にしています）。
 
 一般のお問い合わせは `https://contact.pl4rd.com/?service=hikaido` の共通窓口へ誘導します。`/contact` は同じURLへ303で誘導します。ひかいどのSlack設定は通報・旧APIの通知に引き続き使用します。共通窓口は隣の `../contact`（Hono）で独立して管理します。
+
+TypeScript 7 で Svelte ファイルを型検査するため、tsconfig.json で @sveltejs/ts-content-mapper を読み込みます。
